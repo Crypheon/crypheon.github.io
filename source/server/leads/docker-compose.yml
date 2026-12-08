@@ -1,0 +1,16 @@
+# Crypheon lead receiver. Runs on the shared network so the nginx front door can reach it as crypheon-leads:8080.
+services:
+  leads:
+    image: python:3.12-alpine
+    container_name: crypheon-leads
+    command: ["python", "-u", "/app/app.py"]
+    volumes:
+      - ./app.py:/app/app.py:ro
+      - ./data:/data
+    env_file: .env
+    restart: unless-stopped
+    mem_limit: 128m
+    networks: [xccy-shared]
+networks:
+  xccy-shared:
+    external: true

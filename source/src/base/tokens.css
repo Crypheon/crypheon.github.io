@@ -1,0 +1,131 @@
+/* Crypheon tokens (DESIGN.md §1, §2, §3, §6). The only file with raw colour values. */
+
+/* Metric-matched fallbacks: no layout shift when the web fonts swap in (DESIGN §2). */
+@font-face { font-family: "Newsreader Fallback"; src: local("Georgia");
+  size-adjust: 100.3%; ascent-override: 73.8%; descent-override: 25.9%; line-gap-override: 0%; }
+@font-face { font-family: "Schibsted Fallback"; src: local("Arial");
+  size-adjust: 103.7%; ascent-override: 94.5%; descent-override: 25.1%; line-gap-override: 0%; }
+@font-face { font-family: "Plex Mono Fallback"; src: local("Menlo"), local("Courier New");
+  size-adjust: 99.7%; ascent-override: 102.3%; descent-override: 27.1%; line-gap-override: 0%; }
+
+:root {
+  /* raw palette: deck + five additions */
+  --ink: #14181C;
+  --paper: #F4F3EF;
+  --white: #FFFFFF;
+  --slate: #1F2A30;
+  --carbon: #2B333A;
+  --vermilion: #E8492B;
+  --vermilion-deep: #B8361B;
+  --grey: #5B6670;
+  --muted: #8A8F98;
+  --line: #D8D5CC;
+  --tint: #EAE7E0;
+  --fog: #B5B6B4;
+  --mist: #9FB0BA;
+  --mist-deep: #4D6573;
+  --iron: #6B737A;
+
+  /* alpha variants (same hues; named so components never write raw values) */
+  --paper-a04: rgba(244, 243, 239, .04);
+  --paper-a08: rgba(244, 243, 239, .08);
+  --paper-a16: rgba(244, 243, 239, .16);
+  --paper-a24: rgba(244, 243, 239, .24);
+  --paper-a30: rgba(244, 243, 239, .30);
+  --paper-a72: rgba(244, 243, 239, .72);
+  --ink-a04: rgba(20, 24, 28, .04);
+  --verm-a16: rgba(232, 73, 43, .16);
+  --glass-dark: rgba(20, 24, 28, .93);
+  --glass-light: rgba(244, 243, 239, .90);
+  --shadow-window: 0 40px 80px -24px rgba(0, 0, 0, .55);
+
+  /* dark-section light (DESIGN §1.3); static, never animated */
+  --haze: radial-gradient(70% 60% at 100% 0%, rgba(31, 42, 48, .85) 0%, rgba(31, 42, 48, 0) 60%);
+  --ember-rgb: 232, 73, 43;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* type */
+  --f-serif: "Newsreader", "Newsreader Fallback", Georgia, serif;
+  --f-sans: "Schibsted Grotesk", "Schibsted Fallback", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", "Plex Mono Fallback", Menlo, Consolas, monospace;
+
+  --fs-display: clamp(3rem, 2.571rem + 3.81vw, 7rem);
+  --fs-h2: clamp(2.25rem, 1.693rem + 2.286vw, 4.25rem);
+  --fs-figure: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+  --fs-h3: clamp(1.375rem, 1.236rem + 0.571vw, 1.875rem);
+  --fs-sub: clamp(1.25rem, 1.204rem + 0.19vw, 1.5rem);
+  --fs-lede: clamp(1.125rem, 1.032rem + 0.381vw, 1.5rem);
+  --fs-body: clamp(1rem, 0.954rem + 0.19vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-caption: 0.8125rem;
+  --fs-kicker: 0.75rem;
+  --fs-label: 0.6875rem;
+  --fs-data: 0.8125rem;
+
+  /* grid and spacing */
+  --container: 1280px;
+  --margin: clamp(20px, 5.56vw, 80px);
+  --gutter: 16px;
+  --cols: 4;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 40px; --s-8: 48px; --s-9: 64px; --s-10: 80px; --s-11: 96px; --s-12: 128px;
+  --pad-section: clamp(96px, 4.514rem + 6.095vw, 184px);
+  --nav-h: 64px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-draw: cubic-bezier(0.45, 0, 0.15, 1);
+  --ease-std: cubic-bezier(0.2, 0, 0, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 400ms;
+  --dur-4: 700ms;
+  --dur-5: 1000ms;
+  --dur-draw: 900ms;
+}
+
+@media (min-width: 600px) { :root { --gutter: 20px; --cols: 8; --nav-h: 72px; } }
+@media (min-width: 1100px) { :root { --gutter: 24px; --cols: 12; } }
+
+/* semantic tokens (DESIGN §1.2) */
+:root, [data-theme="light"] {
+  --bg: var(--paper);
+  --bg-2: var(--tint);
+  --fg: var(--ink);
+  --fg-2: var(--grey);
+  --fg-3: var(--grey);
+  --rule: var(--line);
+  --rule-ui: var(--grey);
+  --accent: var(--vermilion);
+  --accent-text: var(--vermilion-deep);
+  --shape: var(--mist-deep);
+  --btn-bg: var(--ink);
+  --btn-fg: var(--paper);
+  --btn-hover: var(--slate);
+  --btn2-border: var(--line);
+  --text-ul: var(--line);
+  --pill-border: var(--line);
+  --pill-bg: var(--ink-a04);
+  --focus: var(--vermilion);
+}
+[data-theme="dark"] {
+  --bg: var(--ink);
+  --bg-2: var(--slate);
+  --fg: var(--paper);
+  --fg-2: var(--fog);
+  --fg-3: var(--muted);
+  --rule: var(--carbon);
+  --rule-ui: var(--iron);
+  --accent: var(--vermilion);
+  --accent-text: var(--vermilion);
+  --shape: var(--mist);
+  --btn-bg: var(--paper);
+  --btn-fg: var(--ink);
+  --btn-hover: var(--white);
+  --btn2-border: var(--paper-a24);
+  --text-ul: var(--paper-a30);
+  --pill-border: var(--paper-a16);
+  --pill-bg: var(--paper-a04);
+  --focus: var(--vermilion);
+}

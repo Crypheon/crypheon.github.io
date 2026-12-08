@@ -1,0 +1,313 @@
+/* Crypheon base: reset, type, grid, components, reveal, reduced motion (DESIGN §2–§7). */
+
+/* ---------- reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  background: var(--ink);
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-variant-numeric: lining-nums;
+  text-rendering: optimizeSpeed;
+}
+h1, h2, h3, h4, p, dl, dd, figure, blockquote, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-weight: inherit; text-rendering: optimizeLegibility; }
+img, svg, canvas, video { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+em, i { font-style: italic; }
+::selection { background: var(--vermilion); color: var(--paper); }
+[hidden] { display: none !important; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- utilities ---------- */
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.nw { white-space: nowrap; }
+.skip {
+  position: fixed; left: 16px; top: 16px; z-index: 100;
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--paper); color: var(--ink); font: 500 14px/1 var(--f-sans); text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip:focus-visible { transform: none; }
+
+/* ---------- layout ---------- */
+.container {
+  width: min(100% - 2 * var(--margin), var(--container));
+  margin-inline: auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+.sec {
+  position: relative;
+  padding-block: var(--pad-section);
+  background-color: var(--bg);
+  color: var(--fg);
+  /* Anchor jumps land the section's top edge at y 0, behind the glass nav: the nav samples its theme at
+     y 36, so any offset would leave the previous section's colour under it. --pad-section (>= 96 px)
+     keeps the heading clear of the nav. */
+  scroll-margin-top: 0;
+}
+[data-theme="dark"] { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+/* Dark-section light: ember + haze + grain (static). Sections set --ember-at. */
+.sec--darklight {
+  background-image:
+    radial-gradient(52% 62% at var(--ember-at, 50% 50%), rgba(var(--ember-rgb), .085) 0%, rgba(var(--ember-rgb), 0) 62%),
+    var(--haze);
+  isolation: isolate;
+}
+.sec--darklight::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--grain); background-size: 240px 240px;
+  opacity: .05; mix-blend-mode: overlay;
+}
+/* light -> light transition: dashed rule at the top of the next section */
+.rule-dashed, .sec--dashtop::after {
+  height: 1px;
+  background: linear-gradient(90deg, var(--rule) 50%, transparent 0) 0 0 / 8px 1px repeat-x;
+}
+.sec--dashtop::after {
+  content: ""; position: absolute; top: 0;
+  left: max(var(--margin), (100% - var(--container)) / 2);
+  right: max(var(--margin), (100% - var(--container)) / 2);
+}
+.rule { height: 1px; background: var(--rule); }
+
+/* ---------- type ---------- */
+.t-display {
+  font-family: var(--f-serif); font-weight: 330; font-size: var(--fs-display);
+  line-height: .98; letter-spacing: -.022em;
+}
+.t-h2, .sec h2.t-h2 {
+  font-family: var(--f-serif); font-weight: 340; font-size: var(--fs-h2);
+  line-height: 1.04; letter-spacing: -.018em; max-width: 18em; text-wrap: balance;
+}
+.t-figure {
+  font-family: var(--f-serif); font-weight: 340; font-size: var(--fs-figure);
+  line-height: 1; letter-spacing: -.02em;
+}
+.t-h3 {
+  font-family: var(--f-serif); font-weight: 400; font-size: var(--fs-h3);
+  line-height: 1.2; letter-spacing: -.01em;
+}
+.t-sub { font-family: var(--f-sans); font-weight: 500; font-size: var(--fs-sub); line-height: 1.3; letter-spacing: -.01em; }
+.t-lede { font-size: var(--fs-lede); line-height: 1.45; letter-spacing: -.005em; max-width: 34em; color: var(--fg-2); }
+.t-body { font-size: var(--fs-body); line-height: 1.55; max-width: 34em; }
+.t-small { font-size: var(--fs-small); line-height: 1.5; }
+.t-data { font-family: var(--f-mono); font-size: var(--fs-data); line-height: 1.5; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+@media (max-width: 599px) { .t-data { font-size: .75rem; } }
+
+/* Short section label (BRIEF §0): a word or two, never numbered ("Proof", not "04 / Proof"). */
+.kicker {
+  font: 500 var(--fs-kicker)/1 var(--f-mono);
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 20px;
+}
+.label {
+  font: 500 var(--fs-label)/1.4 var(--f-mono);
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--fg-3);
+}
+.figcap {
+  margin-top: 16px; max-width: 72ch;
+  font: 400 var(--fs-caption)/1.5 var(--f-sans); color: var(--fg-3);
+}
+/* No "FIG. n" numbering on a product site (BRIEF §0): any leftover number is hidden, the caption text stays. */
+.figcap__n { display: none; }
+.footnote {
+  position: relative; max-width: 72ch; padding-top: 12px; margin-top: 48px;
+  font: 400 var(--fs-caption)/1.5 var(--f-sans); color: var(--fg-3);
+}
+.footnote::before { content: ""; position: absolute; top: 0; left: 0; width: 24px; height: 1px; background: var(--rule-ui); }
+
+/* links in text */
+.link, .t-body a, .t-lede a, .footnote a {
+  color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 3px; text-decoration-color: var(--rule-ui);
+  transition: text-decoration-color var(--dur-1) var(--ease-std);
+}
+.link:hover, .t-body a:hover, .t-lede a:hover, .footnote a:hover { text-decoration-color: var(--accent); }
+
+/* ---------- buttons (pill) ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 48px; padding: 0 20px 0 22px; border-radius: 999px;
+  font: 500 15px/1 var(--f-sans); letter-spacing: -.005em; text-decoration: none; white-space: nowrap;
+  transition: background-color var(--dur-1) var(--ease-std), border-color var(--dur-1) var(--ease-std), color var(--dur-1) var(--ease-std);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: translateY(1px); }
+.btn__arr { display: inline-block; transition: transform var(--dur-2) var(--ease-std); }
+.btn:hover .btn__arr { transform: translateX(3px); }
+.btn--primary { background: var(--btn-bg); color: var(--btn-fg); }
+.btn--primary:hover { background: var(--btn-hover); }
+.btn--secondary { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--btn2-border); }
+.btn--secondary:hover { box-shadow: inset 0 0 0 1px var(--fg); }
+.btn--sm { height: 36px; padding: 0 16px; font-size: 14px; }
+.btn--text {
+  height: auto; padding: 0; border-radius: 0; gap: 8px; color: var(--fg);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+  text-decoration-color: var(--text-ul);
+  transition: text-decoration-color var(--dur-1) var(--ease-std);
+}
+.btn--text:hover { text-decoration-color: var(--accent); }
+.btn--text .btn__arr { text-decoration: none; }
+.btn--text:hover .btn__arr--down { transform: translateY(3px); }
+
+/* ---------- status pill (labels such as "Interactive demo · sample data"; no dates, no countdowns) ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 32px; padding: 0 14px 0 12px; border-radius: 999px;
+  border: 1px solid var(--pill-border); background: var(--pill-bg);
+  font: 450 13px/1 var(--f-sans); color: var(--fg); text-decoration: none; white-space: nowrap;
+  transition: border-color var(--dur-1) var(--ease-std);
+}
+a.pill:hover { border-color: var(--fg-3); }
+.pill__dot {
+  position: relative; flex: none; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--vermilion); box-shadow: 0 0 0 4px var(--verm-a16);
+}
+.pill__dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: var(--vermilion); opacity: 0;
+  animation: cry-pulse 2400ms var(--ease-out) infinite;
+}
+.pill.is-off .pill__dot::after { animation-play-state: paused; }
+.pill.is-static .pill__dot::after { animation: none; }
+.pill__sep { color: var(--fg-3); }
+@keyframes cry-pulse { from { transform: scale(1); opacity: .45; } to { transform: scale(2.4); opacity: 0; } }
+
+/* ---------- stub links (handles we do not own yet) ---------- */
+.social { color: inherit; text-decoration: none; white-space: nowrap; }
+.social[data-stub] { cursor: default; color: var(--fg-3); }
+.soon {
+  display: inline-block; margin-left: .55em; white-space: nowrap; /* inline-block: the link's underline skips it */
+  font: 500 10px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--fg-3); opacity: .72; vertical-align: 1px;
+}
+
+/* ---------- form field (boxless) ---------- */
+.field { display: block; }
+.field__label { display: block; margin-bottom: 4px; }
+.field__input {
+  display: block; width: 100%; height: 48px; padding: 0; border: 0; border-radius: 0;
+  background: transparent; color: var(--fg); font: 400 18px/1.3 var(--f-sans);
+  box-shadow: inset 0 -1px 0 var(--rule-ui);
+  transition: box-shadow var(--dur-2) var(--ease-std);
+}
+textarea.field__input { height: auto; min-height: 48px; padding: 12px 0; resize: vertical; }
+.field__input::placeholder { color: var(--fg-3); opacity: 1; }
+.field__input:focus, .field__input:focus-visible { outline: none; box-shadow: inset 0 -2px 0 var(--accent); }
+.field__err { margin-top: 6px; font: 400 12px/1.4 var(--f-mono); color: var(--accent-text); }
+.field__err::before { content: "\2715\00a0"; }
+
+/* ---------- data dot legend: yes / partly / no ---------- */
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
+.dot--yes { background: var(--fg); }
+.dot--partly { box-shadow: inset 0 0 0 1.5px var(--fg); background: radial-gradient(circle, var(--fg) 0 2px, transparent 2.5px); }
+.dot--no { box-shadow: inset 0 0 0 1.5px var(--fg-3); }
+.dot--crypheon.dot--yes { background: var(--vermilion); }
+
+/* ---------- boundary oval (SVG; DESIGN §4.3, §6.3) ----------
+   <svg class="oval" data-reveal="oval"><defs><mask id="x" maskUnits="userSpaceOnUse" ...><path class="oval__mask" d="…"/></mask></defs>
+     <path class="oval__line" mask="url(#x)" d="…"/></svg>
+   CRY.reveal measures each .oval__mask and sets its dash length (--len) in real units.
+   Mask content is in the masked element's user space (its transform included): give the mask path
+   the same d and NO transform. Start the path at the subject's top-left, clockwise. */
+.oval { overflow: visible; pointer-events: none; }
+.oval__line { fill: none; stroke: var(--vermilion); stroke-width: 1.5; stroke-dasharray: 6 7; stroke-linecap: butt; }
+.oval__mask { fill: none; stroke: var(--white); stroke-width: 8; stroke-dashoffset: 0; }
+
+/* ---------- reveal (shared.js adds .is-in) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal], .js [data-reveal-group] > * {
+    transition: opacity var(--dur-4) var(--ease-out), transform var(--dur-4) var(--ease-out);
+    transition-delay: calc(var(--d, 0ms) + min(var(--i, 0), 8) * 60ms);
+  }
+  .js [data-reveal]:not(.is-in), .js [data-reveal-group]:not(.is-in) > * { opacity: 0; transform: translateY(16px); }
+  .js [data-reveal="fade"] { transition-duration: var(--dur-3); }
+  .js [data-reveal="fade"]:not(.is-in) { transform: none; }
+  .js [data-reveal="draw"] { transform-origin: left center; transition: transform var(--dur-draw) var(--ease-draw); transition-delay: var(--d, 0ms); }
+  .js [data-reveal="draw"]:not(.is-in) { opacity: 1; transform: scaleX(0); }
+  .js [data-reveal="oval"].is-in .oval__mask { transition: stroke-dashoffset var(--dur-draw) var(--ease-draw); transition-delay: var(--d, 500ms); }
+  .js [data-reveal="oval"]:not(.is-in) { opacity: 1; transform: none; }
+  .js [data-reveal="oval"]:not(.is-in) .oval__mask { stroke-dashoffset: var(--len, 0); }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important; transition-delay: 0ms !important;
+  }
+  .pill__dot::after { animation: none !important; }
+}
+
+/* ---------- full-screen pages (desktop): every section fills the window and the scroll snaps to it ---------- */
+@media (min-width: 900px) and (min-height: 600px) {
+  html { scroll-snap-type: y mandatory; }
+  main > .sec, .endpage { scroll-snap-align: start; scroll-snap-stop: always; min-height: 100svh; }
+  main > .sec:not(.sec--hero) {
+    display: flex; flex-direction: column; justify-content: center;
+    padding-block: calc(var(--nav-h) + clamp(20px, 3vh, 40px)) clamp(28px, 5vh, 56px);
+  }
+  main > .sec > .container { width: min(100% - 2 * var(--margin), var(--container)); }
+  .sec--dashtop::after { display: none; }
+  .endpage { display: flex; flex-direction: column; }
+  .endpage .access { flex: 1; display: flex; }
+  .endpage .access > .sec {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    padding-block: calc(var(--nav-h) + 20px) clamp(16px, 4vh, 48px);
+  }
+}
+
+/* ---------- phones: tighter rhythm; where the colour changes, the next section is a sheet with rounded top corners ---------- */
+@media (max-width: 899px) {
+  :root { --pad-section: 72px; }
+  #problem, #preview, #proof, .endpage {
+    position: relative; z-index: 1;
+    margin-top: -28px; border-radius: 28px 28px 0 0; overflow: clip;
+  }
+  .endpage { background: var(--ink); }
+  .sec--dashtop::after { display: none; }
+}
+
+/* ---------- back to top: a quiet floating button on every page except the first ---------- */
+.to-top {
+  position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 40; width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(20, 24, 28, .42); color: var(--paper);
+  border: 1px solid rgba(244, 243, 239, .22);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  font: 400 20px/1 var(--f-sans);
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity var(--dur-2) var(--ease-std), transform var(--dur-2) var(--ease-std), background-color var(--dur-2) var(--ease-std);
+}
+.to-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: rgba(20, 24, 28, .7); }
+.to-top:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (min-width: 900px) { .to-top { right: 28px; bottom: 28px; width: 52px; height: 52px; } }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }

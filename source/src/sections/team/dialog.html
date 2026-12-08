@@ -1,0 +1,30 @@
+<dialog id="request" class="lead-dlg" data-theme="dark" aria-labelledby="request-title">
+  <button type="button" class="lead-dlg__x" data-close aria-label="Close">×</button>
+  <form class="lead" action="/api/lead" method="post" accept-charset="utf-8">
+    <p class="lead__brand"><img src="assets/logo/mark-small-dark.svg" alt="" width="22" height="22">Crypheon</p>
+    <h2 id="request-title" class="lead__title" data-lead-title>Request access</h2>
+    <fieldset class="lead__intent">
+      <legend class="sr-only">What would you like?</legend>
+      <label><input type="radio" name="intent" value="access" checked><span>Request access</span></label>
+      <label><input type="radio" name="intent" value="demo"><span>Book a demo</span></label>
+    </fieldset>
+    <div class="lead__grid">
+      <label class="lead__f"><span>Name</span><input name="name" autocomplete="name" required maxlength="120"></label>
+      <label class="lead__f"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+      <label class="lead__f"><span>Company</span><input name="company" autocomplete="organization" maxlength="160"></label>
+      <label class="lead__f"><span>What would you run privately?</span><input name="note" maxlength="1000" placeholder="Optional"></label>
+    </div>
+    <div class="lead__hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <input type="hidden" name="t" value="">
+    <input type="hidden" name="y" value="0">
+    <div class="lead__send">
+      <button class="btn btn--primary" type="submit"><span data-lead-label>Request access</span> <span class="btn__arr" aria-hidden="true">→</span></button>
+    </div>
+    <p class="lead__legal">We use these details only to reply to you. <a href="privacy.html">Privacy notice</a></p>
+  </form>
+  <div class="lead__done" data-lead-done hidden>
+    <p class="lead__brand"><img src="assets/logo/mark-small-dark.svg" alt="" width="22" height="22">Crypheon</p>
+    <p class="lead__thanks" data-lead-msg role="status"></p>
+    <button type="button" class="btn btn--secondary" data-close>Close</button>
+  </div>
+</dialog>

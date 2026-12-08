@@ -1,0 +1,25 @@
+.sec--compare { padding-block: clamp(88px, 8vw, 124px); }
+.cmp__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 48px; }
+.cmp__head .t-h2 { max-width: 14em; }
+.cmp__sub { font: 400 clamp(18px, 1.4vw, 21px)/1.35 var(--f-sans); color: var(--fg-2); padding-bottom: .4em; }
+.cmp__list {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 3.6vw, 56px); margin-top: clamp(44px, 5vw, 76px);
+}
+.cmp__cost { font: 340 clamp(48px, 5vw, 80px)/1 var(--f-serif); letter-spacing: -.035em; white-space: nowrap; }
+.cmp__item--us .cmp__cost, .cmp__item--us .cmp__name { color: var(--accent-text); }
+.cmp__scale { display: block; position: relative; height: 3px; margin: 22px 0 26px; background: var(--rule); color: var(--fg); }
+.cmp__item--us .cmp__scale { color: var(--vermilion); }
+.cmp__scale::before {
+  content: ""; position: absolute; inset: -1px calc(100% - var(--end)) -1px var(--start, 0%);
+  border-radius: 2px; background: currentColor;
+}
+.cmp__name {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+  font: 400 clamp(24px, 2vw, 30px)/1.15 var(--f-serif); letter-spacing: -.02em;
+}
+.cmp__fact { font: 400 clamp(18px, 1.35vw, 21px)/1.45 var(--f-sans); color: var(--fg-2); }
+@media (max-width: 860px) {
+  .cmp__list { grid-template-columns: 1fr; gap: 40px; }
+  .cmp__scale { margin: 16px 0 18px; }
+}

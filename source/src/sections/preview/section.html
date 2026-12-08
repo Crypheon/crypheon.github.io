@@ -1,0 +1,102 @@
+<section id="preview" class="sec sec--preview sec--darklight" data-theme="dark" aria-labelledby="preview-title">
+  <div class="container">
+    <header class="pv-head">
+      <div>
+        <h2 id="preview-title" class="t-h2">See what leaves.</h2>
+        <p class="pv-lede">Your question stays on your server. External models only see the shape of it.</p>
+      </div>
+      <div class="pv-tabs" role="tablist" aria-label="Examples">
+        <button type="button" role="tab" id="pv-tab-law" aria-controls="pv-law" aria-selected="true">Law firm</button>
+        <button type="button" role="tab" id="pv-tab-fund" aria-controls="pv-fund" aria-selected="false" tabindex="-1">Fund</button>
+        <button type="button" role="tab" id="pv-tab-pharma" aria-controls="pv-pharma" aria-selected="false" tabindex="-1">Pharma</button>
+        <button type="button" role="tab" id="pv-tab-bank" aria-controls="pv-bank" aria-selected="false" tabindex="-1">Bank</button>
+        <button type="button" role="tab" id="pv-tab-hospital" aria-controls="pv-hospital" aria-selected="false" tabindex="-1">Hospital</button>
+      </div>
+    </header>
+
+    <div class="pv-flow is-on" id="pv-law" role="tabpanel" aria-labelledby="pv-tab-law">
+      <div class="pv-col pv-col--in">
+        <p class="pv-k"><img src="assets/logo/mark-small-dark.svg" alt="" width="20" height="20">You ask, on your server</p>
+        <p class="pv-text">Which contracts in the <mark>Halden</mark> deal room let <mark>Orion Partners</mark> walk away if control of the company changes?</p>
+      </div>
+      <div class="pv-col pv-col--out">
+        <p class="pv-k">What external models see</p>
+        <p class="pv-text">Write a method that finds change-of-control clauses in <s>a set of contracts</s> and lists <s>the parties</s> each clause names.</p>
+        <p class="pv-zero">No names. No figures. No map back.</p>
+      </div>
+      <div class="pv-col pv-col--in">
+        <p class="pv-k"><img src="assets/logo/mark-small-dark.svg" alt="" width="20" height="20">You get, checked on your server</p>
+        <p class="pv-text">Three: the <mark>Halden</mark> share purchase agreement, the <mark>Meridian</mark> supply contract and the office lease.</p>
+        <p class="pv-ok">Each one cited to its clause</p>
+      </div>
+    </div>
+
+    <div class="pv-flow" id="pv-fund" role="tabpanel" aria-labelledby="pv-tab-fund" hidden>
+      <div class="pv-col pv-col--in">
+        <p class="pv-k"><img src="assets/logo/mark-small-dark.svg" alt="" width="20" height="20">You ask, on your server</p>
+        <p class="pv-text">Why did <mark>Fund III</mark> lose money in March, and which of <mark>our positions</mark> drove it?</p>
+      </div>
+      <div class="pv-col pv-col--out">
+        <p class="pv-k">What external models see</p>
+        <p class="pv-text">How do you attribute <s>a portfolio’s</s> monthly loss to <s>individual positions</s>? Return the method as code.</p>
+        <p class="pv-zero">No names. No figures. No map back.</p>
+      </div>
+      <div class="pv-col pv-col--in">
+        <p class="pv-k"><img src="assets/logo/mark-small-dark.svg" alt="" width="20" height="20">You get, checked on your server</p>
+        <p class="pv-text">Most of the loss came from <mark>two chip-maker positions</mark> added in the <mark>February rebalance</mark>.</p>
+        <p class="pv-ok">Every figure traced to your trade log</p>
+      </div>
+    </div>
+
+    <div class="pv-flow" id="pv-pharma" role="tabpanel" aria-labelledby="pv-tab-pharma" hidden>
+      <div class="pv-col pv-col--in">
+        <p class="pv-k"><img src="assets/logo/mark-small-dark.svg" alt="" width="20" height="20">You ask, on your server</p>
+        <p class="pv-text">Do the adverse-event notes from <mark>trial CX-12</mark> show a liver signal in <mark>patients over 60</mark>?</p>
+      </div>
+      <div class="pv-col pv-col--out">
+        <p class="pv-k">What external models see</p>
+        <p class="pv-text">Draft a method to detect a safety signal in <s>clinical notes</s>, split by <s>age group</s>.</p>
+        <p class="pv-zero">No names. No figures. No map back.</p>
+      </div>
+      <div class="pv-col pv-col--in">
+        <p class="pv-k"><img src="assets/logo/mark-small-dark.svg" alt="" width="20" height="20">You get, checked on your server</p>
+        <p class="pv-text">A weak liver signal in <mark>patients over 60</mark>, from <mark>four site reports</mark>.</p>
+        <p class="pv-ok">Each case linked to its source note</p>
+      </div>
+    </div>
+
+    <div class="pv-flow" id="pv-bank" role="tabpanel" aria-labelledby="pv-tab-bank" hidden>
+      <div class="pv-col pv-col--in">
+        <p class="pv-k"><img src="assets/logo/mark-small-dark.svg" alt="" width="20" height="20">You ask, on your server</p>
+        <p class="pv-text">Which loans in the <mark>Northgate</mark> book break their covenants if rates rise, and who are the <mark>borrowers</mark>?</p>
+      </div>
+      <div class="pv-col pv-col--out">
+        <p class="pv-k">What external models see</p>
+        <p class="pv-text">Write a covenant test that flags <s>loans</s> whose terms break under <s>a rate scenario</s>.</p>
+        <p class="pv-zero">No names. No figures. No map back.</p>
+      </div>
+      <div class="pv-col pv-col--in">
+        <p class="pv-k"><img src="assets/logo/mark-small-dark.svg" alt="" width="20" height="20">You get, checked on your server</p>
+        <p class="pv-text">Four loans, led by <mark>Harlow Logistics</mark> and <mark>Kestrel Foods</mark>.</p>
+        <p class="pv-ok">Each breach traced to its loan agreement</p>
+      </div>
+    </div>
+
+    <div class="pv-flow" id="pv-hospital" role="tabpanel" aria-labelledby="pv-tab-hospital" hidden>
+      <div class="pv-col pv-col--in">
+        <p class="pv-k"><img src="assets/logo/mark-small-dark.svg" alt="" width="20" height="20">You ask, on your server</p>
+        <p class="pv-text">What drives readmissions in <mark>cardiology</mark> at <mark>St Aldric’s</mark>, and which <mark>patients</mark> are at risk now?</p>
+      </div>
+      <div class="pv-col pv-col--out">
+        <p class="pv-k">What external models see</p>
+        <p class="pv-text">Suggest a method to find what drives readmission in <s>a patient group</s>, by <s>department</s>.</p>
+        <p class="pv-zero">No names. No figures. No map back.</p>
+      </div>
+      <div class="pv-col pv-col--in">
+        <p class="pv-k"><img src="assets/logo/mark-small-dark.svg" alt="" width="20" height="20">You get, checked on your server</p>
+        <p class="pv-text">Missed follow-up calls in the first week. <mark>Nine patients</mark> are at risk today.</p>
+        <p class="pv-ok">Each driver linked to the records behind it</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+.sec--problem { padding-block: clamp(72px, 8vw, 120px); }
+.pr__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.6vw, 56px); }
+.pr__list li { position: relative; padding-top: clamp(64px, 6vw, 84px); border-top: 1px solid var(--rule-ui); }
+.pr__list li:first-child { border-top: 2px solid var(--vermilion); margin-top: -.5px; }
+.pr__mark { position: absolute; top: 22px; left: 0; width: 34px; height: 34px; }
+.pr__big {
+  font: 340 clamp(34px, 3.9vw, 62px)/1.04 var(--f-serif); letter-spacing: -.03em; text-wrap: balance;
+}
+.pr__big em { color: var(--accent-text); }
+.pr__txt {
+  margin-top: 18px; max-width: 22em;
+  font: 400 clamp(18px, 1.5vw, 23px)/1.4 var(--f-sans); letter-spacing: -.01em; color: var(--fg-2);
+}
+@media (max-width: 860px) {
+  .pr__list { grid-template-columns: 1fr; }
+  .pr__list { gap: 8px; }
+  .pr__list li { padding: 28px 0 24px; }
+  .pr__list li:first-child { padding-top: 64px; }
+}
