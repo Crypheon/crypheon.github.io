@@ -92,6 +92,21 @@ html = html.replace(/\{\{([^{}]*)\}\}/g, (whole, inner) => {
     if (!CFG.benchmark) { fail('{{benchmark}}: cfg.benchmark missing'); return ''; }
     return linkFor(CFG.benchmark, null, m[1] || 'social');
   }
+  if ((m = /^member:([a-z0-9]+)$/.exec(t))) {
+    const b = (CFG.memberships || []).find((x) => x.key === m[1]);
+    if (!b) { fail(`{{${t}}}: no such membership in config`); return ''; }
+    if (b.img) {
+      if (!fs.existsSync(path.join(SRC, b.img))) { fail(`{{${t}}}: badge file src/${b.img} is missing`); return ''; }
+      const wh = b.width && b.height ? ` width="${esc(b.width)}" height="${esc(b.height)}"` : '';
+      return `<img class="footer__badge" src="${esc(b.img)}" alt="${esc(b.label)}"${wh}>`;
+    }
+    return `<span class="footer__member">${esc(b.label)}</span>`;
+  }
+  if ((m = /^memberlegal:([a-z0-9]+)$/.exec(t))) {
+    const b = (CFG.memberships || []).find((x) => x.key === m[1]);
+    if (!b) { fail(`{{${t}}}: no such membership in config`); return ''; }
+    return b.img && b.legal ? `<p class="footer__tm">${esc(b.legal)}</p>` : '';
+  }
   if ((m = /^mailto:([a-z0-9]+)$/.exec(t))) {
     const e = CFG.emails && CFG.emails[m[1]];
     if (!e) { fail(`{{${t}}}: no such email in config`); return ''; }
