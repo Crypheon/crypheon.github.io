@@ -21,7 +21,7 @@ window.CRY_CONFIG = {
   // logo, keeps clear space of one NVIDIA eye-mark width on every side, and is not linked (the guide gives no link rule).
   memberships: [
     { key: 'inception', label: 'Crypheon is a member of the NVIDIA Inception program',
-      img: 'assets/img/nvidia-inception-program-badge.svg', width: 500, height: 216,
+      img: 'assets/img/nvidia-inception-program-badge-1c.svg', width: 500, height: 216,
       legal: '© 2025 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.' }
   ],
   // {{paper}}: the arXiv paper. {{benchmark}}: the open BlindDesk repository. Same stub rule as socials.

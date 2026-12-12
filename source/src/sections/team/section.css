@@ -84,7 +84,7 @@
 }
 .footer__memberships { display: flex; align-items: center; gap: 20px; margin: 0; }
 .footer__member { color: var(--fg-3); }
-/* NVIDIA Inception badge, official file unaltered. 44 px tall (about 102 px wide), so its text stays legible while
+/* NVIDIA Inception badge, official one-colour (black on its own white panel) file, unaltered. 44 px tall (about 102 px wide), so its text stays legible while
    the badge stays smaller than our 172 x 30 px footer lockup. Clear space: one NVIDIA eye-mark width (a fifth of the
    file's width, about 20 px) on every side; the file's own padding gives about 5 px, the margin the rest. On the
    left, the base line's 16 px flex gap (or the empty page margin when the row wraps) supplies the space. */
